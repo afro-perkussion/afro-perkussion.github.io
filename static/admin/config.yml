@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms
+
+# Sveltia CMS – Inhalte der Zola-Website bearbeiten.
+# Erreichbar unter /admin/ (nach `zola serve` bzw. auf der gebauten Seite).
+
+backend:
+  name: github
+  # TODO: GitHub-Benutzer/-Organisation und Repository eintragen.
+  # Platzhalter ist ok für die lokale Arbeit (siehe README), für das
+  # Bearbeiten im Browser muss hier das echte Repository stehen.
+  repo: d2weber/afro-perkussion
+  branch: main
+
+site_url: https://www.afro-perkussion.de
+display_url: https://www.afro-perkussion.de
+logo_url: /images/banner-huetten.gif
+
+# Bilder liegen in static/images/ und werden im Inhalt als /images/… referenziert.
+media_folder: static/images
+public_folder: /images
+
+slug:
+  encoding: unicode
+  clean_accents: true
+  transliterate_locale: de
+  lowercase: true
+
+collections:
+  - name: pages
+    label: Seiten
+    label_singular: Seite
+    description: >-
+      Eine Datei pro Seite. Der Dateiname bestimmt die Adresse
+      (`unterricht-fuer-kinder.md` → `/unterricht-fuer-kinder/`).
+    folder: content
+    extension: md
+    format: toml-frontmatter
+    create: true
+    delete: false
+    duplicate: false
+    summary: "{{title}}"
+    slug:
+      # Bestehende Dateien werden beim Ändern des Titels nicht umbenannt,
+      # damit die URLs stabil bleiben. Beim Anlegen ist der Dateiname frei wählbar.
+      editable: [create]
+      hint: "Dateiname ohne .md – er bestimmt die Adresse der Seite, z. B. unterricht-fuer-kinder → /unterricht-fuer-kinder/"
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Titel
+        widget: string
+      - name: description
+        label: Beschreibung
+        widget: text
+        required: false
+        hint: "Meta-Description für Suchmaschinen, etwa 150–160 Zeichen."
+      - name: body
+        label: Inhalt
+        widget: markdown
+        # Rohtext zuerst: die kurzen Tera-Shortcodes (z. B. {{< image … >}})
+        # bleiben so unverändert. Über den Umschalter lässt sich der
+        # Rich-Text-Modus trotzdem verwenden.
+        modes: [raw, rich_text]
+        hint: 'Bilder einbinden: {{< image src="images/datei.jpg" alt="…" class="right" width={400} caption="…" />}}. Klassen: left, right, center.'
+    index_file:
+      label: Startseite
+      icon: home
+      summary: "Startseite – {{title}}"
+      editor:
+        preview: false
+      fields:
+        - name: title
+          label: Titel
+          widget: string
+        - name: description
+          label: Beschreibung
+          widget: text
+          required: false
+          hint: "Meta-Description für Suchmaschinen, etwa 150–160 Zeichen."
+        - name: body
+          label: Inhalt
+          widget: markdown
+          modes: [raw, rich_text]
+          hint: 'Bilder einbinden: {{< image src="images/datei.jpg" alt="…" class="wide" />}}.'

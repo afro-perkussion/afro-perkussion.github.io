@@ -39,6 +39,7 @@ templates/
 sass/style.scss        Palette, layout, nav, content styles
 static/css/pure-min.css  Vendored Pure CSS 3.1.0 (no CDN requests)
 static/images/         Images copied from the old site
+static/admin/          Sveltia CMS (index.html + config.yml), served at /admin/
 ```
 
 ## Editing
@@ -48,6 +49,54 @@ static/images/         Images copied from the old site
 - Images: `{{< image src="images/foo.jpg" alt="..." class="right" width={360} caption="..." />}}`
   Classes: `left`, `right`, `center` (or omit for full width).
 - Colors and spacing: Sass variables at the top of `sass/style.scss`.
+
+## Editing content with Sveltia CMS
+
+`/admin/` serves [Sveltia CMS](https://sveltiacms.app/), a Git-based editor for
+these Markdown files. It is a plain static folder (`static/admin/`), so it ships
+with every build and needs no server code.
+
+One thing must be set before it can commit to GitHub: the repository in
+`static/admin/config.yml`.
+
+```yaml
+backend:
+  name: github
+  repo: <user-or-org>/<repo>   # currently a placeholder
+  branch: main
+```
+
+Sign-in methods, cheapest first:
+
+- **Personal access token** – works as soon as the repo name is set. Click
+  "Sign In with Token" and paste a token with write access to the repository.
+  Fine for one or two editors.
+- **GitHub OAuth** – deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)
+  (a Cloudflare Worker) and add `base_url: https://<worker-url>` to the backend
+  block. Use this for editors who shouldn't handle tokens.
+
+Netlify's Git Gateway is not supported by Sveltia, so `netlify.toml` stays as it
+is; Netlify only has to keep building the site on push.
+
+### Editing locally
+
+Run `zola serve`, open http://127.0.0.1:1111/admin/ in a Chromium-based browser
+(Firefox and Safari lack the File System Access API) and pick the project folder
+when asked. The CMS then writes to `content/` and `static/images/` directly and
+`zola serve` rebuilds on save. No sign-in is needed for this, and the placeholder
+`repo` value is fine locally.
+
+### What the CMS can and cannot do
+
+- Collections cover `content/*.md` plus the homepage `content/_index.md`
+  (`index_file`). Front matter is TOML with `+++` delimiters, matching Zola.
+- The body field opens in raw Markdown mode because most pages start with the
+  `{{< image … >}}` shortcode. A rich text editing round-trip would rewrite it,
+  so switch to rich text only for prose that has no shortcodes or raw HTML.
+- Deleting pages and renaming existing files are disabled: both break the
+  hand-written menu in `config.toml` or the image shortcodes. New pages pick
+  their filename at creation – add the URL to `config.toml` afterwards.
+- Uploads go to `static/images/` and are referenced as `/images/…`.
 
 ## Notes
 
