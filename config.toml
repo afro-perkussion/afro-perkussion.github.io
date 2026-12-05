@@ -1,0 +1,78 @@
+# Zola configuration
+base_url = "https://www.afro-perkussion.de"
+title = "Afrikanische Perkussion"
+description = "Westafrikanische Trommelmusik mit Notker Dreher: fortlaufender Unterricht, Workshops, Auftritte und Projekte in Schulen."
+default_language = "de"
+
+compile_sass = true
+minify_html = true
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+tagline = "mit Notker Dreher"
+copyright = "© 2017 Afrikanische Perkussion"
+
+# Navigation: `children = []` means a plain link.
+[[extra.nav]]
+name = "Afrikanische Perkussion"
+url = "/"
+children = []
+
+[[extra.nav]]
+name = "Notker Dreher"
+url = "/ueber-mich/"
+children = []
+
+[[extra.nav]]
+name = "Unterricht"
+url = "/unterricht/"
+children = [
+  { name = "Unterricht für Kinder", url = "/unterricht-fuer-kinder/" },
+  { name = "Kurse für Jugendliche und Erwachsene", url = "/kurse-fuer-jugendliche-und-erwachsene/" },
+  { name = "Fortgeschrittene Trommler", url = "/fortgeschrittene-trommler/" },
+  { name = "Familientrommeln in Gaggenau", url = "/familientrommeln-in-gaggenau/" },
+]
+
+[[extra.nav]]
+name = "Termine laufende Kurse"
+url = "/termine-laufende-kurse/"
+children = []
+
+[[extra.nav]]
+name = "Aktuelle Workshops"
+url = "/aktuelle-workshops-2017/"
+children = []
+
+[[extra.nav]]
+name = "Terminübersicht"
+url = "/termine/"
+children = []
+
+[[extra.nav]]
+name = "Kontakt"
+url = "/kontakt/"
+children = []
+
+[[extra.nav]]
+name = "LENKE – Die Afro-Band"
+url = "/lenke-die-afro-band/"
+children = []
+
+[[extra.nav]]
+name = "Links"
+url = "/links/"
+children = []
+
+[[extra.nav]]
+name = "Impressum"
+url = "/impressum/"
+children = []
+
+[[extra.nav]]
+name = "Datenschutzerklärung"
+url = "/datenschutzerklaerung/"
+children = []

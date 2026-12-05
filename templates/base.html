@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  {% if page is defined or section is defined %}
+  <link rel="canonical" href="{{ current_url | safe }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ get_url(path='css/pure-min.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+</head>
+<body>
+  {% set here_abs = "" %}
+  {% set base_abs = config.base_url %}
+  {% if page is defined and page %}{% set here_abs = page.permalink %}{% endif %}
+  {% if section is defined and section %}{% set here_abs = section.permalink %}{% endif %}
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="banner-link" href="/">
+        <img src="{{ get_url(path='images/banner-huetten.gif') }}"
+             alt="Afrikanische Perkussion mit Notker Dreher"
+             width="960" height="198">
+      </a>
+    </header>
+
+    {% include "partials/nav.html" %}
+
+    <main id="main" class="content-area">
+      <article class="post">
+        <div class="entry-content">
+          {% block content %}{% endblock %}
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        {{ config.extra.copyright }}
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="/impressum/">Impressum</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

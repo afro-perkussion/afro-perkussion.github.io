@@ -1,0 +1,503 @@
+// ---------------------------------------------------------------------------
+// Afrikanische Perkussion – Stylesheet
+// Palette taken from the original site: sand background, brown frame,
+// pale yellow content panel, dark red headings.
+// ---------------------------------------------------------------------------
+
+$sand: #dd9933;
+$brown: #684010;
+$brown-dark: #4a2d0b;
+$brown-darker: #3b2409;
+$cream: #ffe183;
+$maroon: #800000;
+$nav-bg: #dd9933;
+$nav-link: #ffffff;
+$nav-current-bg: #7f4600;
+$nav-current-text: #ebddba;
+$nav-sub-link: #ba6907;
+$nav-sub-link-hover: #f7ba5e;
+
+$serif: Georgia, "Times New Roman", serif;
+$sans: Arial, Geneva, Helvetica, sans-serif;
+
+$page-width: 1060px;
+$mobile: 760px;
+
+// --- Base ------------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: $sand;
+  color: $brown;
+  font-family: $sans;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    left: 8px;
+    top: 8px;
+    z-index: 100;
+    padding: 8px 14px;
+    background: $cream;
+    color: $brown;
+  }
+}
+
+// --- Frame -----------------------------------------------------------------
+
+.page-frame {
+  width: 100%;
+  max-width: $page-width;
+  margin: 0 auto;
+  background: $brown;
+}
+
+.site-header {
+  max-height: 198px;
+  overflow: hidden;
+  line-height: 0;
+
+  .banner-link {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.content-area {
+  padding: 20px;
+}
+
+.post {
+  padding: 26px 30px 34px;
+  background: $cream;
+}
+
+.site-footer {
+  padding: 14px 20px 26px;
+  color: $cream;
+  font-size: 14px;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: $cream;
+  }
+
+  .footer-sep {
+    margin: 0 4px;
+    opacity: 0.7;
+  }
+}
+
+// --- Navigation ------------------------------------------------------------
+
+.site-nav {
+  position: relative;
+  background: $nav-bg;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+  display: block;
+  min-height: 50px;
+  padding: 15px;
+  color: $nav-link;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    background: $nav-current-bg;
+    color: $nav-current-text;
+  }
+
+  &.is-active {
+    background: $nav-current-bg;
+    color: $nav-current-text;
+  }
+}
+
+.nav-caret {
+  font-size: 12px;
+}
+
+.nav-sub {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  display: none;
+  min-width: 250px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: $nav-current-bg;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+
+  .nav-link {
+    min-height: 0;
+    padding: 10px 15px;
+    color: $nav-sub-link;
+    font-size: 14px;
+    font-weight: 400;
+
+    &:hover,
+    &:focus,
+    &.is-active {
+      background: $nav-current-bg;
+      color: $nav-sub-link-hover;
+    }
+  }
+}
+
+.has-children:hover > .nav-sub,
+.has-children:focus-within > .nav-sub {
+  display: block;
+}
+
+// Mobile menu: hidden checkbox + label, no JavaScript.
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-toggle-label {
+  display: none;
+}
+
+@media (max-width: $mobile) {
+  .nav-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: $nav-link;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .nav-toggle-bars {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 20px;
+
+    span {
+      height: 2px;
+      background: currentColor;
+    }
+  }
+
+  .nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 2px solid $nav-current-text;
+    outline-offset: -3px;
+  }
+
+  .nav-list {
+    display: none;
+  }
+
+  .nav-toggle:checked ~ .nav-list {
+    display: block;
+  }
+
+  .nav-item {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: 0;
+  }
+
+  .nav-sub {
+    position: static;
+    display: block;
+    min-width: 0;
+    padding: 0 0 6px 14px;
+    background: $nav-current-bg;
+    box-shadow: none;
+
+    .nav-link {
+      padding: 8px 16px;
+    }
+  }
+}
+
+// --- Content ---------------------------------------------------------------
+
+.post-title {
+  margin: 0 0 22px;
+  color: $maroon;
+  font-family: $serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.entry-content {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  h2 {
+    margin: 34px 0 12px;
+    color: $maroon;
+    font-family: $serif;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  h3 {
+    margin: 26px 0 10px;
+    color: $maroon;
+    font-family: $serif;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 18px;
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  a {
+    color: $maroon;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+
+    &:hover,
+    &:focus {
+      color: $brown;
+    }
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid rgba(104, 64, 16, 0.25);
+  }
+}
+
+// --- Images ----------------------------------------------------------------
+
+.post-image {
+  margin: 0 0 20px;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  &.left,
+  &.right {
+    max-width: 42%;
+  }
+
+  &.left {
+    float: left;
+    margin: 4px 24px 16px 0;
+  }
+
+  &.right {
+    float: right;
+    margin: 4px 0 16px 24px;
+  }
+
+  &.center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  figcaption {
+    margin-top: 6px;
+    color: rgba(104, 64, 16, 0.75);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: $mobile) {
+  .content-area {
+    padding: 12px;
+  }
+
+  .post {
+    padding: 20px 16px 26px;
+  }
+
+  .post-title {
+    font-size: 27px;
+  }
+
+  .entry-content {
+    h2 {
+      font-size: 22px;
+    }
+
+    h3 {
+      font-size: 19px;
+    }
+  }
+
+  .post-image {
+    &.left,
+    &.right {
+      float: none;
+      max-width: 100%;
+      margin: 0 0 20px;
+    }
+  }
+}
+
+// --- Tables ----------------------------------------------------------------
+
+.entry-content table {
+  width: 100%;
+  margin: 0 0 22px;
+  border-collapse: collapse;
+  font-size: 16px;
+
+  th,
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(104, 64, 16, 0.25);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 700;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  @media (max-width: $mobile) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+// --- Contact ---------------------------------------------------------------
+
+.contact-card {
+  margin: 0 0 26px;
+  padding: 20px 24px;
+  border-left: 5px solid $maroon;
+  background: rgba(104, 64, 16, 0.08);
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-name {
+    color: $maroon;
+    font-family: $serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+
+.pure-button.button-maroon {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 3px;
+  background: $maroon;
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    background: $brown;
+    color: #fff;
+  }
+}
+
+// --- Photo strip -----------------------------------------------------------
+
+.gallery {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 26px 0 0;
+
+  img {
+    display: block;
+    width: auto;
+    height: 180px;
+  }
+
+  @media (max-width: $mobile) {
+    img {
+      width: calc(50% - 5px);
+      height: auto;
+    }
+  }
+}

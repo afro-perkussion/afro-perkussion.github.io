@@ -1,0 +1,30 @@
+<nav class="site-nav" aria-label="Hauptnavigation">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="nav-toggle-label">
+    <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span>Menü</span>
+  </label>
+
+  <ul class="nav-list">
+    {% for item in config.extra.nav %}
+      {% set_global active = here_abs == base_abs ~ item.url %}
+      {% for child in item.children %}
+        {% if here_abs == base_abs ~ child.url %}{% set_global active = true %}{% endif %}
+      {% endfor %}
+      <li class="nav-item{% if item.children | length > 0 %} has-children{% endif %}">
+        <a class="nav-link{% if active %} is-active{% endif %}" href="{{ item.url }}">
+          {{ item.name }}{% if item.children | length > 0 %} <span class="nav-caret" aria-hidden="true">▾</span>{% endif %}
+        </a>
+        {% if item.children | length > 0 %}
+          <ul class="nav-sub">
+            {% for child in item.children %}
+              <li>
+                <a class="nav-link{% if here_abs == base_abs ~ child.url %} is-active{% endif %}" href="{{ child.url }}">{{ child.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
