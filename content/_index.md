@@ -5,7 +5,7 @@ description = "Westafrikanische Trommelmusik mit Notker Dreher: fortlaufender Un
 
 ![Djemben, Doundoun, Sangban und Kenkeni auf einem Hof aufgereiht](/images/drums-banner.jpg)
 
-Hallo,
+Hallo
 
 falls Sie sich für westafrikanische Trommelmusik interessieren, sind Sie hier genau richtig. Hier finden Sie meine Angebote rund ums afrikanische Trommeln.
 
