@@ -1,6 +1,6 @@
 +++
 title = "Kontakt"
-description = "Kontakt zu Notker Dreher, afrikanische Perkussion: Telefon +49 (0)7204 2410195, E-Mail notkerdreher@web.de."
+description = "Kontakt zu Notker Dreher, afrikanische Perkussion"
 +++
 
 Schreiben Sie mir eine Nachricht oder rufen Sie mich einfach an.
@@ -8,8 +8,7 @@ Schreiben Sie mir eine Nachricht oder rufen Sie mich einfach an.
 <div class="contact-card">
   <p class="contact-name">Notker Dreher</p>
   <p>Telefon: <a href="tel:+4972042410195">+49 (0)7204 2410195</a></p>
-  <p>E-Mail: <a href="mailto:notkerdreher@web.de">notkerdreher@web.de</a></p>
-  <p><a class="pure-button button-maroon" href="mailto:notkerdreher@web.de?subject=Anfrage%20Afrikanische%20Perkussion">E-Mail schreiben</a></p>
+  <p>E-Mail: notkerdreher(at)web.de</p>
 </div>
 
 <div class="gallery">
