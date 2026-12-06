@@ -109,10 +109,11 @@ needed for this, and the placeholder `repo` value is fine locally.
 - The body field opens in raw Markdown mode because the image figures are HTML.
   A rich text round-trip may rearrange that markup, so switch to rich text only
   for prose without figures.
-- The preview pane is enabled and styled with the built site's `/style.css`
-  (`static/admin/preview.js`), so images, floats and captions look roughly like
-  the real page. It does not render Tera, the nav or the page frame – for a true
-  preview use `zola serve`.
+- The preview pane is enabled. `static/admin/preview.js` registers the built
+  `/style.css` and a preview template that repeats the wrapper markup of
+  `page.html` (`.page-frame` → `.content-area` → `.post` → `.entry-content`), so
+  the site's typography, link colours, image floats and captions apply. Banner
+  and nav are left out on purpose; for a true rendering use `zola serve`.
 - New pages get their filename at creation, checked against `[a-z0-9-]` because
   the filename is the URL. Add the URL under **Navigation** afterwards.
 - Deleting pages and renaming existing files are disabled: both break inline
