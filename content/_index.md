@@ -3,9 +3,7 @@ title = "Afrikanische Perkussion"
 description = "Westafrikanische Trommelmusik mit Notker Dreher: fortlaufender Unterricht für Erwachsene und Kinder ab 7 Jahren, Wochenendworkshops, Auftritte, Projekte in Schulen."
 +++
 
-<figure class="post-image wide">
-  <img src="/images/drums-banner.jpg" alt="Djemben, Doundoun, Sangban und Kenkeni auf einem Hof aufgereiht" decoding="async">
-</figure>
+![Djemben, Doundoun, Sangban und Kenkeni auf einem Hof aufgereiht](/images/drums-banner.jpg)
 
 Hallo,
 
