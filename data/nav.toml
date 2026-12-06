@@ -1,0 +1,74 @@
+# Hauptmenü der Website.
+# Gepflegt über das Sveltia-CMS (/admin/ → Navigation) oder direkt per Hand.
+# Reihenfolge = Reihenfolge im Menü. Jeder Eintrag mit `children` wird zum
+# Aufklapp-Menü; `url` muss mit "/" beginnen.
+
+[[items]]
+name = "Afrikanische Perkussion"
+url = "/"
+children = []
+
+[[items]]
+name = "Notker Dreher"
+url = "/ueber-mich/"
+children = []
+
+[[items]]
+name = "Unterricht"
+url = "/unterricht/"
+
+[[items.children]]
+name = "Unterricht für Kinder"
+url = "/unterricht-fuer-kinder/"
+
+[[items.children]]
+name = "Kurse für Jugendliche und Erwachsene"
+url = "/kurse-fuer-jugendliche-und-erwachsene/"
+
+[[items.children]]
+name = "Fortgeschrittene Trommler"
+url = "/fortgeschrittene-trommler/"
+
+[[items.children]]
+name = "Familientrommeln in Gaggenau"
+url = "/familientrommeln-in-gaggenau/"
+
+[[items]]
+name = "Termine laufende Kurse"
+url = "/termine-laufende-kurse/"
+children = []
+
+[[items]]
+name = "Aktuelle Workshops"
+url = "/aktuelle-workshops-2017/"
+children = []
+
+[[items]]
+name = "Terminübersicht"
+url = "/termine/"
+children = []
+
+[[items]]
+name = "Kontakt"
+url = "/kontakt/"
+children = []
+
+[[items]]
+name = "LENKE – Die Afro-Band"
+url = "/lenke-die-afro-band/"
+children = []
+
+[[items]]
+name = "Links"
+url = "/links/"
+children = []
+
+[[items]]
+name = "Impressum"
+url = "/impressum/"
+children = []
+
+[[items]]
+name = "Datenschutzerklärung"
+url = "/datenschutzerklaerung/"
+children = []

@@ -35,6 +35,9 @@ collections:
     folder: content
     extension: md
     format: toml-frontmatter
+    # Zola baut jede Seite als /<slug>/. Daraus der "Auf der Website ansehen"-Link.
+    # Nur für die Startseite (index_file) gibt es keinen solchen Link.
+    preview_path: '/{{slug}}/'
     create: true
     delete: false
     duplicate: false
@@ -44,6 +47,7 @@ collections:
       # damit die URLs stabil bleiben. Beim Anlegen ist der Dateiname frei wählbar.
       editable: [create]
       hint: "Dateiname ohne .md – er bestimmt die Adresse der Seite, z. B. unterricht-fuer-kinder → /unterricht-fuer-kinder/"
+      pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. unterricht-fuer-kinder"]
     editor:
       preview: false
     fields:
@@ -83,3 +87,45 @@ collections:
           widget: markdown
           modes: [raw, rich_text]
           hint: 'Bilder einbinden: {{< image src="images/datei.jpg" alt="…" class="wide" />}}.'
+
+  - name: navigation
+    label: Navigation
+    description: >-
+      Das Hauptmenü der Website (`data/nav.toml`). Die Reihenfolge der Einträge
+      hier ist die Reihenfolge im Menü. Einträge mit Unterpunkten werden im
+      Menü zu einem Aufklapp-Menü.
+    files:
+      - name: main
+        label: Hauptmenü
+        file: data/nav.toml
+        format: toml
+        editor:
+          preview: false
+        fields:
+          - name: items
+            label: Menüpunkte
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Ziehen am Griff ändert die Reihenfolge im Menü."
+            fields:
+              - name: name
+                label: Beschriftung
+                widget: string
+              - name: url
+                label: Adresse
+                widget: string
+                pattern: ["^/", "Muss mit / beginnen, z. B. /kontakt/"]
+              - name: children
+                label: Unterpunkte
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                hint: "Leer lassen für einen normalen Menüpunkt."
+                fields:
+                  - name: name
+                    label: Beschriftung
+                    widget: string
+                  - name: url
+                    label: Adresse
+                    widget: string
+                    pattern: ["^/", "Muss mit / beginnen, z. B. /kontakt/"]

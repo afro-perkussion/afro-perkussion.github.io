@@ -8,21 +8,16 @@
   {% if page is defined or section is defined %}
   <link rel="canonical" href="{{ current_url | safe }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ get_url(path='css/pure-min.css') }}">
-  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link rel="stylesheet" href="/css/pure-min.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  {% set here_abs = "" %}
-  {% set base_abs = config.base_url %}
-  {% if page is defined and page %}{% set here_abs = page.permalink %}{% endif %}
-  {% if section is defined and section %}{% set here_abs = section.permalink %}{% endif %}
-
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <div class="page-frame">
     <header class="site-header">
       <a class="banner-link" href="/">
-        <img src="{{ get_url(path='images/banner-huetten.gif') }}"
+        <img src="/images/banner-huetten.gif"
              alt="Afrikanische Perkussion mit Notker Dreher"
              width="960" height="198">
       </a>

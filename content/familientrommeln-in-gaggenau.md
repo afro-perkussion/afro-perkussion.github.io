@@ -3,7 +3,7 @@ title = "Familientrommeln in Gaggenau"
 description = "Zwei Stunden gemeinsames Trommeln für Familien mit Kindern ab 6 Jahren in der Musikschule Gaggenau."
 +++
 
-{{< image src="images/familientrommeln.jpg" alt="Familien trommeln gemeinsam im Kreis in der Musikschule" class="right" />}}
+{{< image src="/images/familientrommeln.jpg" alt="Familien trommeln gemeinsam im Kreis in der Musikschule" class="right" />}}
 
 …Mutter mit Töchtern, Vater mit Sohn, Mann mit Frau, Großeltern mit Enkeln oder wie auch immer… ab 6 Jahre!
 

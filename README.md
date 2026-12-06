@@ -27,15 +27,16 @@ The finished site is in `public/`. Upload that directory to the web root.
 ## Layout
 
 ```
-config.toml            Site title, description, navigation ([[extra.nav]])
+config.toml            Site title, description, language, build flags
 content/               One Markdown file per page; the filename is the URL
+data/nav.toml          Main menu: ordered list of name/url (+ optional children)
 templates/
   base.html            Page frame, banner, head
   index.html           Homepage (root section)
   page.html            All other pages
   404.html             Not-found page
   components.html      `image` component (float, max width, caption)
-  partials/nav.html    Navigation incl. mobile toggle
+  partials/nav.html    Navigation incl. mobile toggle, reads data/nav.toml
 sass/style.scss        Palette, layout, nav, content styles
 static/css/pure-min.css  Vendored Pure CSS 3.1.0 (no CDN requests)
 static/images/         Images copied from the old site
@@ -45,16 +46,21 @@ static/admin/          Sveltia CMS (index.html + config.yml), served at /admin/
 ## Editing
 
 - Add a page: drop `content/<slug>.md` with `+++ title = "..." +++` front matter.
-  The URL becomes `/<slug>/`. Add it to the menu in `config.toml` if needed.
-- Images: `{{< image src="images/foo.jpg" alt="..." class="right" width={360} caption="..." />}}`
+  The URL becomes `/<slug>/`. Add it to the menu in `data/nav.toml` if needed.
+- Menu: edit `data/nav.toml`. Order in the file is order in the menu; a link
+  item with `children` becomes a dropdown. Every `url` starts with `/`. Comments
+  in that file survive hand edits but not a save from the CMS, which rewrites it.
+- Images: `{{< image src="/images/foo.jpg" alt="..." class="right" width={360} caption="..." />}}`
+  Paths are root-relative (`/`), never bare relative – pages live one level deep,
+  so `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
   Classes: `left`, `right`, `center` (or omit for full width).
 - Colors and spacing: Sass variables at the top of `sass/style.scss`.
 
 ## Editing content with Sveltia CMS
 
 `/admin/` serves [Sveltia CMS](https://sveltiacms.app/), a Git-based editor for
-these Markdown files. It is a plain static folder (`static/admin/`), so it ships
-with every build and needs no server code.
+these Markdown files and for `data/nav.toml`. It is a plain static folder
+(`static/admin/`), so it ships with every build and needs no server code.
 
 One thing must be set before it can commit to GitHub: the repository in
 `static/admin/config.yml`.
@@ -82,24 +88,36 @@ is; Netlify only has to keep building the site on push.
 
 Run `zola serve`, open http://127.0.0.1:1111/admin/ in a Chromium-based browser
 (Firefox and Safari lack the File System Access API) and pick the project folder
-when asked. The CMS then writes to `content/` and `static/images/` directly and
-`zola serve` rebuilds on save. No sign-in is needed for this, and the placeholder
-`repo` value is fine locally.
+when asked. The CMS then writes to `content/`, `data/nav.toml` and
+`static/images/` directly and `zola serve` rebuilds on save. No sign-in is
+needed for this, and the placeholder `repo` value is fine locally.
 
 ### What the CMS can and cannot do
 
 - Collections cover `content/*.md` plus the homepage `content/_index.md`
   (`index_file`). Front matter is TOML with `+++` delimiters, matching Zola.
+- **Navigation** edits `data/nav.toml` as a singleton: a reorderable list of
+  label/address pairs, each with an optional list of sub-items. The `url` field
+  rejects values that do not start with `/`.
 - The body field opens in raw Markdown mode because most pages start with the
   `{{< image … >}}` shortcode. A rich text editing round-trip would rewrite it,
   so switch to rich text only for prose that has no shortcodes or raw HTML.
-- Deleting pages and renaming existing files are disabled: both break the
-  hand-written menu in `config.toml` or the image shortcodes. New pages pick
-  their filename at creation – add the URL to `config.toml` afterwards.
+- New pages get their filename at creation, checked against `[a-z0-9-]` because
+  the filename is the URL. Add the URL under **Navigation** afterwards.
+- Deleting pages and renaming existing files are disabled: both break inline
+  links and the image shortcodes.
+- `preview_path: '/{{slug}}/'` gives saved pages a "View on live site" link built
+  from `site_url`. The homepage `index_file` gets none. The same option is what
+  would let Sveltia record old paths in `aliases` on a rename, which Zola turns
+  into redirect pages – renames stay blocked, so that path is currently unused.
 - Uploads go to `static/images/` and are referenced as `/images/…`.
 
 ## Notes
 
+- Every URL in the templates is root-relative (`/style.css`, `/images/…`), so a
+  build works on any host, port or preview domain. The nav's active state comes
+  from `current_path`. `base_url` in `config.toml` is still required, but only
+  feeds `<link rel="canonical">` and `sitemap.xml`.
 - No JavaScript. The mobile menu is a hidden checkbox plus `<label>`; the
   desktop dropdown opens on hover/focus.
 - There is no contact form (a static site cannot process one). `/kontakt/`
