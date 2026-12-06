@@ -40,7 +40,7 @@ children = []
 
 [[items]]
 name = "Aktuelle Workshops"
-url = "/aktuelle-workshops-2017/"
+url = "/workshops/"
 children = []
 
 [[items]]

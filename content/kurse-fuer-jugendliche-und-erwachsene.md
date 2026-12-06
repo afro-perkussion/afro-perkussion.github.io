@@ -9,5 +9,5 @@ Wir schaffen uns Zugang zum Trommeln und zur afrikanischen Rhythmik, für manche
 
 Dabei erarbeiten wir uns grundsätzliche Techniken auf der Djembé und tauchen ein in die rhythmische Welt Westafrikas. Dazu gehören verschiedene Djembé-Begleitstimmen und Solo-Pattern. Durch die Überlagerung der verschiedenen Trommelstimmen entsteht der faszinierende Groove. Dabei achten wir auf die typische Melodie der Basstrommeln, die den Rhythmus erst so richtig ins Rollen bringen.
 
-- [Hier gehts zu den aktuellen Workshops](/aktuelle-workshops-2017/)
+- [Hier gehts zu den aktuellen Workshops](/workshops/)
 - [Hier gehts zu den laufenden Kursen](/termine-laufende-kurse/)

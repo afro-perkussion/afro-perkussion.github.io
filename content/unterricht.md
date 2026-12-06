@@ -21,4 +21,4 @@ Instrumente sind vorhanden, Vorkenntnisse werden nicht erwartet.
 
 Nähere Informationen zu Kursen für [Kinder](/unterricht-fuer-kinder/), [Erwachsene](/kurse-fuer-jugendliche-und-erwachsene/), [Fortgeschrittene](/fortgeschrittene-trommler/), [Familientrommeln](/familientrommeln-in-gaggenau/).
 
-Nähere Informationen zu laufenden Kursen in [Ettlingen und Gaggenau](/termine-laufende-kurse/) und [Workshops](/aktuelle-workshops-2017/).
+Nähere Informationen zu laufenden Kursen in [Ettlingen und Gaggenau](/termine-laufende-kurse/) und [Workshops](/workshops/).
