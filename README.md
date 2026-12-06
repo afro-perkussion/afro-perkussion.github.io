@@ -49,18 +49,19 @@ static/admin/          Sveltia CMS: index.html, config.yml, preview.js (/admin/)
 - Menu: edit `data/nav.toml`. Order in the file is order in the menu; a link
   item with `children` becomes a dropdown. Every `url` starts with `/`. Comments
   in that file survive hand edits but not a save from the CMS, which rewrites it.
-- Images are a plain HTML block in the Markdown, no shortcode:
-
-  ```html
-  <figure class="post-image right" style="max-width: 360px">
-    <img src="/images/foo.jpg" alt="..." decoding="async">
-    <figcaption>Optional caption</figcaption>
-  </figure>
-  ```
-
-  Classes: `left`, `right`, `center` (or omit for full width). Paths are
-  root-relative (`/`), never bare relative – pages live one level deep, so
-  `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
+- Images are plain Markdown, `![Alt text](/images/foo.jpg)`. On normal pages
+  (`templates/page.html`) every image floats right at 42% of the text column
+  and the text wraps around it; the homepage banner keeps the full width.
+  Layout lives in `sass/style.scss` (`.post.page .entry-content img`), so there
+  is nothing to set per image. Always write a real alt text – it is the only
+  description an image has. A one-off exception is a src selector, e.g.
+  `.post.page .entry-content img[src$="portrait.jpg"] { float: left; }`.
+  A caption needs markup: use a `<figure class="post-image center">` (or
+  `left` / `right`) with an `<img>` and a `<figcaption>` in the Markdown.
+  `center` is a 560px block, `left` / `right` float at 42%; a different width
+  goes in `style="max-width: …"` on the figure.
+  Paths are root-relative (`/`), never bare relative – pages live one level
+  deep, so `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
 - Colors and spacing: Sass variables at the top of `sass/style.scss`.
 
 ## Editing content with Sveltia CMS

@@ -14,7 +14,7 @@ Unter der Leitung von Notker Dreher spielt die Trommelgruppe LENKE westafrikanis
 
 Die Band besteht aus 5 Musikern an Solo- und Begleitdjembe sowie an Basstrommeln Doundoun, Sangban und Kenkeni: Jens König, Oliver Seidel, Bernd Fietz, Eike Falk und Notker Dreher.
 
-<figure class="post-image right" style="max-width: 380px">
+<figure class="post-image center" style="max-width: 480px">
   <img src="/images/lenke-gruppe.jpg" alt="Die Band LENKE mit Djemben und Basstrommeln" decoding="async">
 </figure>
 

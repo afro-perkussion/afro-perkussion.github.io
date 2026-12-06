@@ -2,8 +2,8 @@
 //
 // /style.css ist das gebaute Stylesheet der Website (sass/style.scss) und wird
 // bei jedem Build neu erzeugt. Es hier einzubinden, statt die Regeln zu
-// kopieren, hält die Vorschau automatisch auf dem Stand der Seite – Floats,
-// Bildunterschriften und Typografie inklusive.
+// kopieren, hält die Vorschau automatisch auf dem Stand der Seite – Bild-Float,
+// Typografie und Abstände inklusive.
 CMS.registerPreviewStyle('/style.css');
 
 // Rahmen aus templates/page.html nachbilden. Ohne diese Klassen greifen die
@@ -13,7 +13,7 @@ CMS.registerPreviewStyle('/style.css');
 const PagePreview = ({ entry, widgetFor }) => html`
   <div class="page-frame">
     <main class="content-area">
-      <article class="post">
+      <article class="post page">
         <div class="entry-content">
           <h1 class="post-title">${entry.getIn(['data', 'title'])}</h1>
           ${widgetFor('body')}

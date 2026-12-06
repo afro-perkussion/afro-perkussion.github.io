@@ -336,13 +336,50 @@ img {
 }
 
 // --- Images ----------------------------------------------------------------
+//
+// Bilder stehen als `![]()` im Markdown. Seiten (`page.html` setzt die Klasse
+// `page` am Artikeltag) lassen sie rechts am Text schwimmen, der um sie herum
+// läuft; die Startseite bleibt ausgenommen, damit ihr Banner über die volle
+// Breite geht. Ausnahmen regelt eine src-Regel, z. B.
+// `.post.page .entry-content img[src$="portrait.jpg"] { float: left; }`.
 
-.post-image {
-  margin: 0 0 20px;
+.entry-content {
+  // Ohne eigenen Block-Kontext hängt ein Float am Artikelende über den
+  // Hintergrund des Artikels hinaus.
+  display: flow-root;
 
   img {
     display: block;
+    margin: 0 0 18px;
+  }
+}
+
+.post.page .entry-content img {
+  float: right;
+  max-width: 42%;
+  margin: 4px 0 16px 24px;
+}
+
+// Ausnahme: Seiten, deren Bild eine Bildunterschrift braucht. Dort steht ein
+// <figure> im Markdown, weil eine Bildunterschrift ohne Markup nicht geht.
+// `center` bleibt als Block im Textfluss, `left`/`right` schwimmen. Das Bild
+// selbst schwimmt nie, sonst löst sich die Unterschrift vom Bild.
+// Die Selektoren sind bewusst länger als die Fließtext-Regel darüber, damit sie
+// deren `float` und `max-width` überschreiben.
+.post.page .entry-content .post-image {
+  margin: 0 0 22px;
+
+  img {
+    float: none;
     width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  &.center {
+    max-width: 560px;
+    margin-right: auto;
+    margin-left: auto;
   }
 
   &.left,
@@ -360,16 +397,15 @@ img {
     margin: 4px 0 16px 24px;
   }
 
-  &.center {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
   figcaption {
-    margin-top: 6px;
+    margin-top: 8px;
     color: rgba(104, 64, 16, 0.75);
     font-size: 14px;
     line-height: 1.4;
+  }
+
+  &.center figcaption {
+    text-align: center;
   }
 }
 
@@ -396,12 +432,22 @@ img {
     }
   }
 
-  .post-image {
+  .post.page .entry-content img {
+    float: none;
+    max-width: 100%;
+    margin: 0 0 18px;
+  }
+
+  .post.page .entry-content .post-image {
+    &.center {
+      max-width: 100%;
+    }
+
     &.left,
     &.right {
       float: none;
       max-width: 100%;
-      margin: 0 0 20px;
+      margin: 0 0 22px;
     }
   }
 }

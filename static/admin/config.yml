@@ -60,10 +60,9 @@ collections:
       - name: body
         label: Inhalt
         widget: markdown
-        # Rohtext zuerst, damit das HTML der Bilder unverändert bleibt.
-        # Über den Umschalter lässt sich der Rich-Text-Modus trotzdem verwenden.
-        modes: [raw, rich_text]
-        hint: 'Bild als HTML: <figure class="post-image right" style="max-width: 400px"><img src="/images/datei.jpg" alt="…" decoding="async"><figcaption>…</figcaption></figure> – Klassen: left, right, center.'
+        # Rich-Text zuerst, der Umschalter in der Toolbar wechselt auf Markdown.
+        modes: [rich_text, raw]
+        hint: 'Bild mit dem Bild-Button einfügen, Alt-Text ausfüllen. Ausrichtung und Breite kommen aus dem Stylesheet. Nur für eine Bildunterschrift ein <figure class="post-image center"> mit <figcaption> schreiben.'
     index_file:
       label: Startseite
       icon: home
@@ -80,8 +79,8 @@ collections:
         - name: body
           label: Inhalt
           widget: markdown
-          modes: [raw, rich_text]
-          hint: 'Bild als HTML: <figure class="post-image wide"><img src="/images/datei.jpg" alt="…" decoding="async"></figure>.'
+          modes: [rich_text, raw]
+          hint: 'Bild mit dem Bild-Button einfügen, Alt-Text ausfüllen. Auf der Startseite steht das Bild über die volle Breite.'
 
   - name: navigation
     label: Navigation
