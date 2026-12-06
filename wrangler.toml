@@ -1,0 +1,8 @@
+name = "afro-perkussion"
+compatibility_date = "2026-12-06"
+
+[build]
+command = "bash ./build.sh"
+
+[assets]
+directory = "./public"
