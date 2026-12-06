@@ -56,10 +56,15 @@ static/admin/          Sveltia CMS: index.html, config.yml, preview.js (/admin/)
   is nothing to set per image. Always write a real alt text – it is the only
   description an image has. A one-off exception is a src selector, e.g.
   `.post.page .entry-content img[src$="portrait.jpg"] { float: left; }`.
-  A caption needs markup: use a `<figure class="post-image center">` (or
-  `left` / `right`) with an `<img>` and a `<figcaption>` in the Markdown.
-  `center` is a 560px block, `left` / `right` float at 42%; a different width
-  goes in `style="max-width: …"` on the figure.
+  Every image clears preceding floats, so two images in a row stack below each
+  other on the right instead of one being squeezed into the space beside the
+  other.
+  For a caption, put a plain `<figure>` with an `<img>` and a `<figcaption>`
+  into the Markdown, with no `class` or `style` attributes. A bare figure is
+  what Sveltia's rich text editor keeps intact across a save; the stylesheet
+  handles it by element (`figure`), floating it at the same 42% with the
+  caption underneath. Change width or float in that rule, not on the figure
+  itself.
   Paths are root-relative (`/`), never bare relative – pages live one level
   deep, so `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
 - Colors and spacing: Sass variables at the top of `sass/style.scss`.
@@ -107,9 +112,10 @@ needed for this, and the placeholder `repo` value is fine locally.
 - **Navigation** edits `data/nav.toml` as a singleton: a reorderable list of
   label/address pairs, each with an optional list of sub-items. The `url` field
   rejects values that do not start with `/`.
-- The body field opens in raw Markdown mode because the image figures are HTML.
-  A rich text round-trip may rearrange that markup, so switch to rich text only
-  for prose without figures.
+- The body field opens in rich text mode. A plain `<figure>` with an `<img>`
+  and a `<figcaption>` survives Sveltia's rich text round-trip; `class` or
+  `style` attributes on it may not, which is why figures stay attribute-free.
+  Raw Markdown is one toolbar toggle away when exact markup matters.
 - The preview pane is enabled. `static/admin/preview.js` registers the built
   `/style.css` and a preview template that repeats the wrapper markup of
   `page.html` (`.page-frame` → `.content-area` → `.post` → `.entry-content`), so

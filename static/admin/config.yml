@@ -31,9 +31,6 @@ collections:
   - name: pages
     label: Seiten
     label_singular: Seite
-    description: >-
-      Eine Datei pro Seite. Der Dateiname bestimmt die Adresse
-      (`unterricht-fuer-kinder.md` → `/unterricht-fuer-kinder/`).
     folder: content
     extension: md
     format: toml-frontmatter
@@ -48,7 +45,7 @@ collections:
       # Bestehende Dateien werden beim Ändern des Titels nicht umbenannt,
       # damit die URLs stabil bleiben. Beim Anlegen ist der Dateiname frei wählbar.
       editable: [create]
-      hint: "Dateiname ohne .md – er bestimmt die Adresse der Seite, z. B. unterricht-fuer-kinder → /unterricht-fuer-kinder/"
+      hint: "Dateiname ohne .md – er bestimmt die Adresse der Seite"
       pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. unterricht-fuer-kinder"]
     fields:
       - name: title
@@ -64,7 +61,6 @@ collections:
         widget: markdown
         # Rich-Text zuerst, der Umschalter in der Toolbar wechselt auf Markdown.
         modes: [rich_text, raw]
-        hint: 'Bild mit dem Bild-Button einfügen, Alt-Text ausfüllen. Ausrichtung und Breite kommen aus dem Stylesheet. Nur für eine Bildunterschrift ein <figure class="post-image center"> mit <figcaption> schreiben.'
     index_file:
       label: Startseite
       icon: home
@@ -82,7 +78,6 @@ collections:
           label: Inhalt
           widget: markdown
           modes: [rich_text, raw]
-          hint: 'Bild mit dem Bild-Button einfügen, Alt-Text ausfüllen. Auf der Startseite steht das Bild über die volle Breite.'
 
   - name: navigation
     label: Navigation

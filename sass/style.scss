@@ -356,18 +356,26 @@ img {
 
 .post.page .entry-content img {
   float: right;
+  clear: both;
   max-width: 42%;
   margin: 4px 0 16px 24px;
 }
 
-// Ausnahme: Seiten, deren Bild eine Bildunterschrift braucht. Dort steht ein
-// <figure> im Markdown, weil eine Bildunterschrift ohne Markup nicht geht.
-// `center` bleibt als Block im Textfluss, `left`/`right` schwimmen. Das Bild
-// selbst schwimmt nie, sonst löst sich die Unterschrift vom Bild.
+// Bilder mit Bildunterschrift: ein <figure> ohne Attribute im Markdown, mit
+// <img> und <figcaption>. Genau so lässt Sveltia die Figur im Rich-Text-Modus
+// unverändert. Die Figur schwimmt wie ein einzelnes Bild rechts am Text, die
+// Unterschrift gehört zum Float. Das Bild selbst schwimmt nie, sonst löst sich
+// die Unterschrift vom Bild.
+// `clear` schiebt einen zweiten Float unter den ersten, statt ihn in den
+// Restplatz daneben zu quetschen; sonst wird der Text zwischen zwei Bildern
+// auf wenige Zeichenbreiten zusammengedrückt.
 // Die Selektoren sind bewusst länger als die Fließtext-Regel darüber, damit sie
 // deren `float` und `max-width` überschreiben.
-.post.page .entry-content .post-image {
-  margin: 0 0 22px;
+.post.page .entry-content figure {
+  float: right;
+  clear: both;
+  max-width: 42%;
+  margin: 4px 0 16px 24px;
 
   img {
     float: none;
@@ -376,36 +384,11 @@ img {
     margin: 0;
   }
 
-  &.center {
-    max-width: 560px;
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  &.left,
-  &.right {
-    max-width: 42%;
-  }
-
-  &.left {
-    float: left;
-    margin: 4px 24px 16px 0;
-  }
-
-  &.right {
-    float: right;
-    margin: 4px 0 16px 24px;
-  }
-
   figcaption {
     margin-top: 8px;
     color: rgba(104, 64, 16, 0.75);
     font-size: 14px;
     line-height: 1.4;
-  }
-
-  &.center figcaption {
-    text-align: center;
   }
 }
 
@@ -438,17 +421,10 @@ img {
     margin: 0 0 18px;
   }
 
-  .post.page .entry-content .post-image {
-    &.center {
-      max-width: 100%;
-    }
-
-    &.left,
-    &.right {
-      float: none;
-      max-width: 100%;
-      margin: 0 0 22px;
-    }
+  .post.page .entry-content figure {
+    float: none;
+    max-width: 100%;
+    margin: 0 0 22px;
   }
 }
 
