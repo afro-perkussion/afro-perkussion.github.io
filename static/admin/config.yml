@@ -2,7 +2,7 @@
 
 backend:
   name: github
-  repo: d2weber/afro-perkussion
+  repo: afro-perkussion/afro-perkussion.github.io
   branch: main
   auth_type: additions
   base_url: https://sveltia-cms-additions.faeca.workers.dev/
