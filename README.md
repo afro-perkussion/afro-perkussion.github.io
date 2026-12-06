@@ -35,12 +35,11 @@ templates/
   index.html           Homepage (root section)
   page.html            All other pages
   404.html             Not-found page
-  components.html      `image` component (float, max width, caption)
   partials/nav.html    Navigation incl. mobile toggle, reads data/nav.toml
 sass/style.scss        Palette, layout, nav, content styles
 static/css/pure-min.css  Vendored Pure CSS 3.1.0 (no CDN requests)
 static/images/         Images copied from the old site
-static/admin/          Sveltia CMS (index.html + config.yml), served at /admin/
+static/admin/          Sveltia CMS: index.html, config.yml, preview.js (/admin/)
 ```
 
 ## Editing
@@ -50,10 +49,18 @@ static/admin/          Sveltia CMS (index.html + config.yml), served at /admin/
 - Menu: edit `data/nav.toml`. Order in the file is order in the menu; a link
   item with `children` becomes a dropdown. Every `url` starts with `/`. Comments
   in that file survive hand edits but not a save from the CMS, which rewrites it.
-- Images: `{{< image src="/images/foo.jpg" alt="..." class="right" width={360} caption="..." />}}`
-  Paths are root-relative (`/`), never bare relative – pages live one level deep,
-  so `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
-  Classes: `left`, `right`, `center` (or omit for full width).
+- Images are a plain HTML block in the Markdown, no shortcode:
+
+  ```html
+  <figure class="post-image right" style="max-width: 360px">
+    <img src="/images/foo.jpg" alt="..." decoding="async">
+    <figcaption>Optional caption</figcaption>
+  </figure>
+  ```
+
+  Classes: `left`, `right`, `center` (or omit for full width). Paths are
+  root-relative (`/`), never bare relative – pages live one level deep, so
+  `images/foo.jpg` would resolve to `/kontakt/images/foo.jpg`.
 - Colors and spacing: Sass variables at the top of `sass/style.scss`.
 
 ## Editing content with Sveltia CMS
@@ -99,9 +106,13 @@ needed for this, and the placeholder `repo` value is fine locally.
 - **Navigation** edits `data/nav.toml` as a singleton: a reorderable list of
   label/address pairs, each with an optional list of sub-items. The `url` field
   rejects values that do not start with `/`.
-- The body field opens in raw Markdown mode because most pages start with the
-  `{{< image … >}}` shortcode. A rich text editing round-trip would rewrite it,
-  so switch to rich text only for prose that has no shortcodes or raw HTML.
+- The body field opens in raw Markdown mode because the image figures are HTML.
+  A rich text round-trip may rearrange that markup, so switch to rich text only
+  for prose without figures.
+- The preview pane is enabled and styled with the built site's `/style.css`
+  (`static/admin/preview.js`), so images, floats and captions look roughly like
+  the real page. It does not render Tera, the nav or the page frame – for a true
+  preview use `zola serve`.
 - New pages get their filename at creation, checked against `[a-z0-9-]` because
   the filename is the URL. Add the URL under **Navigation** afterwards.
 - Deleting pages and renaming existing files are disabled: both break inline
@@ -118,7 +129,8 @@ needed for this, and the placeholder `repo` value is fine locally.
   build works on any host, port or preview domain. The nav's active state comes
   from `current_path`. `base_url` in `config.toml` is still required, but only
   feeds `<link rel="canonical">` and `sitemap.xml`.
-- No JavaScript. The mobile menu is a hidden checkbox plus `<label>`; the
+- No JavaScript on the public pages (the `/admin/` CMS is the one exception).
+  The mobile menu is a hidden checkbox plus `<label>`; the
   desktop dropdown opens on hover/focus.
 - There is no contact form (a static site cannot process one). `/kontakt/`
   shows phone and e-mail with a `mailto:` button.

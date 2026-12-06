@@ -1,9 +1,0 @@
-{#- Image with optional float, max width and caption.
-    Usage: {{< image src="/images/foo.jpg" alt="..." class="left" width={300} caption="..." />}}
-    `src` is a root-relative path: a file in static/images/ is "/images/foo.jpg". #}
-{% component image(src, alt, class = "", width = 0, caption = "") %}
-<figure class="post-image{% if class %} {{ class }}{% endif %}"{% if width %} style="max-width: {{ width }}px"{% endif %}>
-  <img src="{{ src }}" alt="{{ alt }}" decoding="async">
-  {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
-</figure>
-{% endcomponent image %}

@@ -3,7 +3,9 @@ title = "Aktuelle Workshops"
 description = "Intensiv-Workshops afrikanische Perkussion und Familientrommeln in der Musikschule Gaggenau, Tages-Workshops und Familienangebote."
 +++
 
-{{< image src="/images/workshop-trommeln.jpg" alt="Djembe und Basstrommeln auf einer Wiese vor einem Übungsraum" class="right" width={420} />}}
+<figure class="post-image right" style="max-width: 420px">
+  <img src="/images/workshop-trommeln.jpg" alt="Djembe und Basstrommeln auf einer Wiese vor einem Übungsraum" decoding="async">
+</figure>
 
 Aktuell gibt es keine Workshops.
 

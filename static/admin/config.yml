@@ -48,8 +48,6 @@ collections:
       editable: [create]
       hint: "Dateiname ohne .md – er bestimmt die Adresse der Seite, z. B. unterricht-fuer-kinder → /unterricht-fuer-kinder/"
       pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Ziffern und Bindestriche, z. B. unterricht-fuer-kinder"]
-    editor:
-      preview: false
     fields:
       - name: title
         label: Titel
@@ -62,17 +60,14 @@ collections:
       - name: body
         label: Inhalt
         widget: markdown
-        # Rohtext zuerst: die kurzen Tera-Shortcodes (z. B. {{< image … >}})
-        # bleiben so unverändert. Über den Umschalter lässt sich der
-        # Rich-Text-Modus trotzdem verwenden.
+        # Rohtext zuerst, damit das HTML der Bilder unverändert bleibt.
+        # Über den Umschalter lässt sich der Rich-Text-Modus trotzdem verwenden.
         modes: [raw, rich_text]
-        hint: 'Bilder einbinden: {{< image src="images/datei.jpg" alt="…" class="right" width={400} caption="…" />}}. Klassen: left, right, center.'
+        hint: 'Bild als HTML: <figure class="post-image right" style="max-width: 400px"><img src="/images/datei.jpg" alt="…" decoding="async"><figcaption>…</figcaption></figure> – Klassen: left, right, center.'
     index_file:
       label: Startseite
       icon: home
       summary: "Startseite – {{title}}"
-      editor:
-        preview: false
       fields:
         - name: title
           label: Titel
@@ -86,7 +81,7 @@ collections:
           label: Inhalt
           widget: markdown
           modes: [raw, rich_text]
-          hint: 'Bilder einbinden: {{< image src="images/datei.jpg" alt="…" class="wide" />}}.'
+          hint: 'Bild als HTML: <figure class="post-image wide"><img src="/images/datei.jpg" alt="…" decoding="async"></figure>.'
 
   - name: navigation
     label: Navigation

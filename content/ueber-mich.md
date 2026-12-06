@@ -3,7 +3,10 @@ title = "Notker Dreher"
 description = "Notker Dreher, Trommellehrer in Ettlingen und Gaggenau: Ausbildung, Spielpraxis und Bands."
 +++
 
-{{< image src="/images/notker-portrait.jpg" alt="Notker Dreher trommelt auf einer Djembe" class="left" width={300} caption="Foto: Kseniya Ibadulina" />}}
+<figure class="post-image left" style="max-width: 300px">
+  <img src="/images/notker-portrait.jpg" alt="Notker Dreher trommelt auf einer Djembe" decoding="async">
+  <figcaption>Foto: Kseniya Ibadulina</figcaption>
+</figure>
 
 ## Die Lust am Trommeln hat mich nach Afrika geführt
 

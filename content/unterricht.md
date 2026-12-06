@@ -5,7 +5,9 @@ description = "Westafrikanische Rhythmen aus Guinea, Mali und der Elfenbeinküst
 
 Grundlage des Unterrichts sind westafrikanische Rhythmen, wie sie in Guinea, Mali und der Elfenbeinküste gespielt werden. Die meisten entstammen aus der Tradition der Malinke, also dem eigentlichen Kernland der Djembe.
 
-{{< image src="/images/unterricht-gruppe.jpg" alt="Notker Dreher beim Trommelunterricht mit einer Gruppe in einem Schulraum" class="left" />}}
+<figure class="post-image left">
+  <img src="/images/unterricht-gruppe.jpg" alt="Notker Dreher beim Trommelunterricht mit einer Gruppe in einem Schulraum" decoding="async">
+</figure>
 
 Das Zusammenspiel im Ensemble steht von Anfang an im Vordergrund. Dazu verfeinern wir schrittweise die Schlagtechniken für einen präzisen Sound, lernen verschiedene Grundstimmen und die typischen Bassmelodien der Rhythmen. Wenn der Groove erst mal steht, spielen wir knackige Solo-Pattern dazu und eigene Improvisation wird möglich.
 

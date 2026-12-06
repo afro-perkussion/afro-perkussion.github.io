@@ -3,7 +3,10 @@ title = "LENKE – Die Afro-Band"
 description = "LENKE, westafrikanische Perkussion unter der Leitung von Notker Dreher: Auftritte, Konzerte und Bandgeschichte."
 +++
 
-{{< image src="/images/lenke-rastatt-2008.jpg" alt="LENKE auf der Bühne beim Rastatter Trommelfest 2008" class="center" width={560} caption="LENKE beim Rastatter Trommelfest 2008" />}}
+<figure class="post-image center" style="max-width: 560px">
+  <img src="/images/lenke-rastatt-2008.jpg" alt="LENKE auf der Bühne beim Rastatter Trommelfest 2008" decoding="async">
+  <figcaption>LENKE beim Rastatter Trommelfest 2008</figcaption>
+</figure>
 
 ## LENKE – westafrikanische Perkussion
 
@@ -11,7 +14,9 @@ Unter der Leitung von Notker Dreher spielt die Trommelgruppe LENKE westafrikanis
 
 Die Band besteht aus 5 Musikern an Solo- und Begleitdjembe sowie an Basstrommeln Doundoun, Sangban und Kenkeni: Jens König, Oliver Seidel, Bernd Fietz, Eike Falk und Notker Dreher.
 
-{{< image src="/images/lenke-gruppe.jpg" alt="Die Band LENKE mit Djemben und Basstrommeln" class="right" width={380} />}}
+<figure class="post-image right" style="max-width: 380px">
+  <img src="/images/lenke-gruppe.jpg" alt="Die Band LENKE mit Djemben und Basstrommeln" decoding="async">
+</figure>
 
 Wir spielen gerne auch auf Ihrem Fest und freuen uns auf Ihr Engagement.
 
