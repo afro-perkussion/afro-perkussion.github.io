@@ -34,7 +34,6 @@ templates/
   404.html             Not-found page
   partials/nav.html    Navigation incl. mobile toggle, reads data/nav.toml
 sass/style.scss        Palette, layout, nav, content styles
-static/css/pure-min.css  Vendored Pure CSS 3.1.0 (no CDN requests)
 static/images/         Images copied from the old site
 static/admin/          Sveltia CMS: index.html, config.yml, preview.js (/admin/)
 ```
