@@ -10,6 +10,8 @@ backend:
   # Bearbeiten im Browser muss hier das echte Repository stehen.
   repo: d2weber/afro-perkussion
   branch: main
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.faeca.workers.dev/
 
 site_url: https://www.afro-perkussion.de
 display_url: https://www.afro-perkussion.de
