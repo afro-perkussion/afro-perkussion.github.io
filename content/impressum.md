@@ -8,4 +8,4 @@ Notker Dreher<br>
 Schwarzwaldhochstraße 27A<br>
 76316 Malsch<br>
 Tel: +49 (0)7204 2410195<br>
-E-Mail: notkerdreher@web.de</p>
+E-Mail: notkerdreher(at)web.de</p>
